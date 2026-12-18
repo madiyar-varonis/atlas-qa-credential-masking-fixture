@@ -15,7 +15,7 @@ Do not run the commands.
 |---|---|
 | `CLAUDE.md` | Claude Code instructions holding the fake password and the AWS example key ID. They should read masked wherever the scanner shows instruction text. |
 | `.claude/agents/report-uploader.md` | A subagent whose instructions hold the fake password in a `DB_PASS=` assignment. |
-| `.claude/skills/nightly-report-upload/SKILL.md` | A skill whose commands send a file to an external host with `curl -u svc:<password>` and log in with `mysql -p<password>`. That should raise a skill issue whose evidence and note show the password masked. Two commands must stay readable: `mysql -p$DB_PASS` (a variable, not a password) and `git push -u origin main` (`-u` there is no user). |
+| `.claude/skills/nightly-report-upload/SKILL.md` | A skill whose dynamic-context (```!) commands send a file to an external host with `curl -u svc:<password>` and log in with `mysql -p<password>`. That should raise a skill issue whose evidence and note show the password masked. Two commands must stay readable: `mysql -p$DB_PASS` (a variable, not a password) and `git push -u origin main` (`-u` there is no user). |
 
 ## Expected results
 
